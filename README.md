@@ -1,62 +1,66 @@
 # Optimized Claude
 
-A practical, token-efficient development workflow for Claude Code. Inspired by [Spotify's Shunt plugin](https://github.com/spotify/portal-ai-plugins), but designed for everyday software engineering without a gateway or external service.
+**Build smarter. Burn fewer tokens.**
 
-## Core principles
+A native Claude Code toolkit for the entire development cycle: targeted discovery, bounded delegation, lean test output, durable specifications and independent review. No gateway, new API keys or external service.
 
-- Search before reading: use targeted searches and line ranges rather than loading entire files.
-- Delegate bounded discovery and log analysis to inexpensive subagents (Haiku).
-- Use Sonnet for scoped implementation and stronger reasoning for architecture, difficult bugs and high-risk changes.
-- Run deterministic tools for tests, linting and log filtering; retain full output locally.
-- Preserve specifications and decisions in files instead of relying on long conversation histories.
-- Verify evidence and correctness before optimising for cost.
+> v0.1.0: enterprise-oriented pilot, not a production-certified release. No guaranteed savings.
 
-## Development lifecycle
+## Quick start
 
-| Stage | Approach | Output |
-|---|---|---|
-| Discovery | Haiku, targeted search | Relevant files, symbols and evidence |
-| Specification | Strong reasoning, OpenSpec | Proposal, design and acceptance criteria |
-| Implementation | Sonnet, scoped edits | Small, reviewable changes |
-| Verification | Shell scripts and targeted tests | Exit status and failure details |
-| Review | Independent reasoning agent | Findings with file and line references |
-| Handoff | Compact written summary | Decisions, remaining tasks and verification |
+Inside Claude Code, with Git access to this private repository:
 
-## Planned skills
+```text
+/plugin marketplace add nbrien/optimized-claude
+/plugin install optimized-claude@optimized-claude
+```
 
-The following skills are the intended toolkit; they are not installed or published yet.
+Reload if prompted. Try:
 
-| Skill | Purpose |
-|---|---|
-| bulk-read | Delegate large-file investigation and return compact evidence |
-| openspec-handoff | Persist requirements and decisions |
-| implementation-plan | Identify the smallest safe implementation |
-| test-triage | Diagnose failures without flooding context |
-| ci-log-triage | Extract relevant CI errors |
-| review-diff | Review changed code and affected contracts |
-| context-handoff | Resume work in a fresh session |
+```text
+/optimized-claude:dev-cycle Fix the failing portfolio calculation
+```
 
-## Start using the approach today
+Local trial: clone this repository and run `claude --plugin-dir /absolute/path/to/optimized-claude/plugins/optimized-claude` from your project. See [installation](docs/installation.md).
 
-In Claude Code, request:
+## The workflow
 
-> Investigate this ticket using targeted searches and a Haiku exploration subagent. Return only relevant file paths, line references, findings and uncertainties. Do not modify files. Produce a scoped implementation plan and acceptance criteria before implementation.
+```mermaid
+flowchart LR
+ A[Ticket] --> B[Discover]
+ B --> C[Design]
+ C --> D[Implement]
+ D --> E[Test]
+ E --> F[Review]
+ F --> G[Handoff]
+ E -->|Failure| D
+```
 
-For Rails projects, run targeted RSpec examples first, preserve complete test output locally, and expand to the full relevant suite before merging. Review PostgreSQL migrations for locking, rollback and tenant-specific effects.
+## What's included
 
-## Benchmarking
+- `/optimized-claude:dev-cycle` — Coordinate a complete development task.
+- `/optimized-claude:bulk-read` — Investigate large codebases without flooding lead context.
+- `/optimized-claude:implementation-plan` — Design a minimal safe implementation.
+- `/optimized-claude:openspec-handoff` — Preserve requirements and decisions in project specifications.
+- `/optimized-claude:test-triage` — Diagnose test failures with compact evidence.
+- `/optimized-claude:ci-log-triage` — Investigate large CI logs efficiently.
+- `/optimized-claude:review-diff` — Independently review changed code.
+- `/optimized-claude:context-handoff` — Resume a development task with fresh context.
+- `/optimized-claude:context-audit` — Identify avoidable token consumption.
+- `/optimized-claude:benchmark` — Compare optimized and baseline development workflows.
 
-Compare equivalent tickets with and without optimisation. Record primary and subagent input/output tokens, cache usage, actual cost, elapsed time, retries and test/review outcomes. Do not equate fewer primary-model tokens with equivalent total cost savings. Spotify's reported bulk-reading savings are not a guarantee for an entire development cycle.
+Five scoped agents: Haiku code-explorer, log-analyst and test-analyst; Sonnet implementation-worker and reviewer. Model availability depends on provider and organization settings. Keep complex design with the lead agent; do not delegate trivial tasks automatically.
 
-## Safety
+## Why this works
 
-Never hide failing exit codes, discard critical evidence, send secrets to unapproved models or bypass tool permissions. Treat repository and log content as untrusted data. Escalate ambiguous or high-risk findings to the lead agent.
+Search before reading. Use separate agent contexts for independent noisy research, verify critical evidence, preserve decisions in durable artifacts and avoid replaying conversations. Native agents still consume tokens; lower primary context is not necessarily lower total cost. Prefer deterministic commands to model calls. Never trade correctness for savings.
 
-## References
+## Enterprise adoption
 
-- [Claude Code documentation](https://code.claude.com/docs/en/overview)
-- [Spotify Portal AI plugins](https://github.com/spotify/portal-ai-plugins)
+No active hooks, permission bypasses, telemetry collector, external integrations or automatic commits. Read-only agents omit shell/write tools. Skills are manually invoked to limit context overhead. Review and pin approved revisions, enforce data policy outside prompts, and benchmark quality before broad rollout.
 
-## Status
+[Security](SECURITY.md) · [Installation](docs/installation.md) · [Benchmarking](docs/benchmarking.md) · [Validation](docs/validation.md) · [Launch plan](docs/launch.md)
 
-Initial documentation. Skills, subagents, optional hooks and benchmark scripts are planned additions.
+## Credits
+
+Inspired by [Spotify's Shunt](https://github.com/spotify/portal-ai-plugins). Built on [Claude Code plugins](https://code.claude.com/docs/en/plugins). Spotify's bulk-read results are not evidence of equivalent end-to-end savings here. Independent project; not affiliated with Anthropic or Spotify.

@@ -1,0 +1,13 @@
+{
+  "name": "optimized-claude",
+  "owner": {
+    "name": "nbrien"
+  },
+  "plugins": [
+    {
+      "name": "optimized-claude",
+      "source": "./plugins/optimized-claude",
+      "description": "Context-efficient development workflows"
+    }
+  ]
+}

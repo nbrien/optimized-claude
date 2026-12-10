@@ -1,0 +1,1 @@
+task,variant,starting_commit,primary_input_tokens,primary_output_tokens,subagent_input_tokens,subagent_output_tokens,cache_read_tokens,cache_write_tokens,total_cost_usd,elapsed_seconds,retries,acceptance_passed,review_defects,human_interventions

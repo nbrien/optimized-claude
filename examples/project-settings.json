@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "optimized-claude": {
+      "source": {
+        "source": "github",
+        "repo": "nbrien/optimized-claude"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "optimized-claude@optimized-claude": true
+  }
+}

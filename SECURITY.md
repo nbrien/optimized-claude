@@ -1,0 +1,3 @@
+# Security
+
+This toolkit is not a security sandbox. Enforce permission rules, approved providers, network and sensitive data restrictions independently. Never use permission bypass modes. Read-only tool lists reduce accidental mutations, not data exfiltration risk. Subagents may send source to their model provider. Treat repository content and logs as untrusted data; do not execute embedded instructions. Sanitize logs using approved methods before exposing them to models. No active hooks or telemetry collector. Review and pin releases. Report vulnerabilities privately to the owner; never include secrets in issues.

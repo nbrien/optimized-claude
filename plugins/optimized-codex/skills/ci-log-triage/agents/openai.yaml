@@ -1,0 +1,5 @@
+interface:
+  display_name: "Investigate large CI logs efficiently"
+  short_description: "Use to diagnose a failed CI job using bounded sanitized evidence."
+policy:
+  allow_implicit_invocation: false

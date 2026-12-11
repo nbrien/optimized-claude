@@ -1,0 +1,8 @@
+# Optional settings. Merge into an existing trusted project's .codex/config.toml.
+# Do not overwrite existing configuration or enterprise restrictions.
+[agents]
+max_concurrent_threads_per_session = 3
+
+# Optional plugin activation after marketplace setup.
+[plugins."optimized-codex@optimized-claude"]
+enabled = true

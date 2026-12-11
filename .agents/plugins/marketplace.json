@@ -1,0 +1,20 @@
+{
+  "name": "optimized-claude",
+  "interface": {
+    "displayName": "Optimized Claude & Codex"
+  },
+  "plugins": [
+    {
+      "name": "optimized-codex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/optimized-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

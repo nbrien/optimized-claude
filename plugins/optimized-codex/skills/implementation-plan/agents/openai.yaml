@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design a minimal safe implementation"
+  short_description: "Use before nontrivial changes to define scope, steps and verification."
+policy:
+  allow_implicit_invocation: false

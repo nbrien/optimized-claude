@@ -1,4 +1,6 @@
-# Installation and rollout
+# Claude Code installation and rollout
+
+For OpenAI Codex, see the [Codex installation guide](codex.md).
 
 ## Requirements
 

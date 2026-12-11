@@ -1,0 +1,5 @@
+interface:
+  display_name: "Coordinate a complete development task"
+  short_description: "Use for an end-to-end change with clear acceptance criteria, implementation and verification."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Compare optimized and baseline development workflows"
+  short_description: "Use to evaluate token, time and quality differences across matched engineering tasks."
+policy:
+  allow_implicit_invocation: false

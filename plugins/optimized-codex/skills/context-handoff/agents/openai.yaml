@@ -1,0 +1,5 @@
+interface:
+  display_name: "Resume a development task with fresh context"
+  short_description: "Use to make a concise checkpoint before switching tasks or sessions."
+policy:
+  allow_implicit_invocation: false

@@ -39,3 +39,29 @@ assert.equal(settings.enabledPlugins[plugin.name+'@'+marketplace.name],true);
 for(const path of ['hooks/hooks.json','.mcp.json','.lsp.json'])assert.ok(!existsSync(join(root,pluginPath,path)),'Unexpected automatic component: '+path);
 console.log('Static structure checks passed: marketplace, manifest, 10 skills, 5 agents, settings and safe defaults.');
 console.log('This is not Claude Code runtime validation.');
+
+const codexMarket = json('.agents/plugins/marketplace.json');
+const codexPath = 'plugins/optimized-codex';
+const codex = json(codexPath+'/plugin.json');
+assert.equal(codex.name,'optimized-codex');
+assert.equal(codex.version,plugin.version);
+assert.equal(codexMarket.name,marketplace.name);
+assert.equal(codexMarket.plugins.length,1);
+assert.equal(codexMarket.plugins[0].name,codex.name);
+assert.deepEqual(codexMarket.plugins[0].source,{source:'local',path:'./'+codexPath});
+assert.equal(codexMarket.plugins[0].policy.installation,'AVAILABLE');
+assert.equal(codexMarket.plugins[0].policy.authentication,'ON_INSTALL');
+const codexNames=readdirSync(join(root,codexPath,'skills'),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name);
+assert.deepEqual(codexNames.sort(),names.sort());
+for (const name of codexNames) {
+  const p=codexPath+'/skills/'+name;
+  const f=frontmatter(p+'/SKILL.md');
+  assert.equal(f.name,name); assert.ok(f.description);
+  assert.ok(!('disable-model-invocation' in f),'Claude-only frontmatter in Codex skill');
+  assert.match(read(p+'/agents/openai.yaml'),/allow_implicit_invocation: false/);
+  assert.ok(!read(p+'/SKILL.md').includes('$ARGUMENTS'),'Claude-only argument syntax');
+}
+for (const p of ['hooks/hooks.json','mcp.json','.mcp.json']) assert.ok(!existsSync(join(root,codexPath,p)));
+const optionalAgents=readdirSync(join(root,'examples/codex/agents')).filter(x=>x.endsWith('.toml'));
+assert.equal(optionalAgents.length,5);
+console.log('Codex static checks passed: marketplace, version, ten matching skills, explicit invocation and five optional agent files.');

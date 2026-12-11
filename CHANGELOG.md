@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — Unreleased
+
+- Add a native Codex marketplace and portable skills plugin alongside Claude Code.
+- Add ten Codex-specific skills with explicit invocation metadata and five optional custom TOML agents.
+- Add Codex installation, enterprise permissions, model tuning and rollback guidance.
+- Validate cross-client skill parity, manifest versions and Codex agent configuration in CI.
+- Keep existing v0.01 release unchanged. Live runtime tests and benchmarks remain outstanding.
+
 ## 0.1.1 — Unreleased
 
 - Expand all ten skills into actionable, evidence-first workflows.

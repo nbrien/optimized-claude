@@ -12,9 +12,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Show Node version
-        run: node --version
-      - name: Validate plugin structure
+      - name: Show runtime versions
+        run: |
+          node --version
+          python3 --version
+      - name: Validate both plugin structures
         run: node tools/validate.mjs
+      - name: Parse Codex TOML examples
+        run: python3 tools/validate-codex.py
       - name: Run unit tests
         run: node --test tests/*.test.mjs

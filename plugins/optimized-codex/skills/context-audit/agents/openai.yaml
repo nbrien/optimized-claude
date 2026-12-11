@@ -1,0 +1,5 @@
+interface:
+  display_name: "Identify avoidable token consumption"
+  short_description: "Use to inspect context growth and unnecessary agent or tool work."
+policy:
+  allow_implicit_invocation: false

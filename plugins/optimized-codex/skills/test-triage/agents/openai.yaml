@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnose test failures with compact evidence"
+  short_description: "Use when a test runner fails or produces large output."
+policy:
+  allow_implicit_invocation: false

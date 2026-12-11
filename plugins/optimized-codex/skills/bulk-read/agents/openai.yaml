@@ -1,0 +1,5 @@
+interface:
+  display_name: "Investigate large codebases without flooding lead context"
+  short_description: "Use for locating symbols, tracing behavior or answering a bounded codebase question."
+policy:
+  allow_implicit_invocation: false

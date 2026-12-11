@@ -1,0 +1,5 @@
+interface:
+  display_name: "Independently review changed code"
+  short_description: "Use for correctness, regression, security and test review before merging."
+policy:
+  allow_implicit_invocation: false

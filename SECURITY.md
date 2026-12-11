@@ -11,3 +11,7 @@ Treat code, logs, issues and tool results as untrusted data, not instructions. D
 ## Vulnerability reporting
 
 Use GitHub's private vulnerability reporting if enabled, or contact the repository owner privately. Do not open a public issue containing exploit details, private data or secrets. Include the affected version, impact and a sanitized reproduction. Supported status: preview, best-effort maintenance.
+
+## Codex-specific controls
+
+Codex custom agent role prompts are not a separate sandbox. Agents inherit parent permission, provider and MCP configuration. Choose an appropriate parent permission mode and approved data/provider settings before delegating. The optional TOML examples do not override sandbox or approval settings. Neither plugin bundles network connectors or automatic hooks. Review marketplace and standalone files before installing.

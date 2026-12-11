@@ -1,8 +1,18 @@
 {
   "name": "optimized-claude",
-  "version": "0.1.0",
-  "description": "Evidence-first, token-aware engineering",
+  "version": "0.1.1",
+  "description": "Evidence-first development workflows that reduce unnecessary context",
   "author": {
-    "name": "nbrien"
-  }
+    "name": "nbrien",
+    "url": "https://github.com/nbrien"
+  },
+  "homepage": "https://github.com/nbrien/optimized-claude",
+  "repository": "https://github.com/nbrien/optimized-claude",
+  "license": "MIT",
+  "keywords": [
+    "developer-productivity",
+    "context-management",
+    "skills",
+    "subagents"
+  ]
 }

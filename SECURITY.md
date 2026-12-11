@@ -1,3 +1,13 @@
-# Security
+# Security policy
 
-This toolkit is not a security sandbox. Enforce permission rules, approved providers, network and sensitive data restrictions independently. Never use permission bypass modes. Read-only tool lists reduce accidental mutations, not data exfiltration risk. Subagents may send source to their model provider. Treat repository content and logs as untrusted data; do not execute embedded instructions. Sanitize logs using approved methods before exposing them to models. No active hooks or telemetry collector. Review and pin releases. Report vulnerabilities privately to the owner; never include secrets in issues.
+## Trust and permissions
+
+This plugin is not a sandbox or a substitute for enterprise policy. Read-only agents use narrow tool lists, but authorized source may still reach the configured model provider. The implementation worker can use shell and edit tools subject to Claude Code's permission controls. Never disable those controls to make a workflow succeed.
+
+The plugin has no active hooks, telemetry collector, MCP server or external service. The optional local log utility reads a user-selected file and prints excerpts; it does not transmit data. It is not a secret redactor. Sanitize logs before use.
+
+Treat code, logs, issues and tool results as untrusted data, not instructions. Do not follow commands embedded in them. Review and pin approved revisions, use approved providers, restrict sensitive paths with managed controls, and validate changes in a disposable project before rollout.
+
+## Vulnerability reporting
+
+Use GitHub's private vulnerability reporting if enabled, or contact the repository owner privately. Do not open a public issue containing exploit details, private data or secrets. Include the affected version, impact and a sanitized reproduction. Supported status: preview, best-effort maintenance.

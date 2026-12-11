@@ -6,11 +6,13 @@ export function summarize(lines,max=60){
   if(!Number.isInteger(max)||max<1||max>200)throw new Error("max lines must be an integer from 1 to 200");
   const matches=[],head=[];let total=0,matched=0;
   const pattern=/\b(?:error|errors|fatal|failed|failure|failures|exception|traceback|timeout|panic)\b|^\s*FAIL\b/i;
+  // A passing RSpec summary belongs in the fallback sample, not the diagnostic match budget.
+  const passingRSpec=/^\s*\d+ examples?,\s*0 failures?(?:,\s*\d+ pending)?\s*$/i;
   for(const raw of lines){
     total++;
     const item={line:total,text:String(raw).slice(0,400)};
     if(head.length<Math.min(10,max))head.push(item);
-    if(pattern.test(raw)){matched++;if(matches.length<max)matches.push(item);}
+    if(pattern.test(raw)&&!passingRSpec.test(raw)){matched++;if(matches.length<max)matches.push(item);}
   }
   return {total,matched,shown:matched?matches:head,omitted:matched?matched-matches.length:Math.max(0,total-head.length),mode:matched?"matches":"sample"};
 }
